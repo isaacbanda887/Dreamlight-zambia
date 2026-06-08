@@ -1,0 +1,170 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User profile data for Dream Light platform members.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "fullName": { "type": "string", "description": "Full name of the user" },
+        "email": { "type": "string", "format": "email", "description": "User's email address" },
+        "phoneNumber": { "type": "string", "description": "User's phone number" },
+        "role": { "type": "string", "enum": ["customer", "vendor", "admin"] },
+        "wishlist": { "type": "array", "items": { "type": "string" }, "description": "List of favorited/saved product IDs" },
+        "savedAddresses": { "type": "array", "items": { "type": "object" }, "description": "List of secondary delivery destinations" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp of account creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Timestamp of last update" }
+      },
+      "required": ["uid", "fullName", "role"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer orders for products.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "items": { "type": "array", "items": { "type": "object" } },
+        "totalAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "shipped", "delivered"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "address": { "type": "string" },
+        "city": { "type": "string" },
+        "phoneNumber": { "type": "string" }
+      },
+      "required": ["userId", "items", "totalAmount", "status", "createdAt", "address", "city", "phoneNumber"]
+    },
+    "VendorRegistration": {
+      "title": "Vendor Application",
+      "description": "Information provided by potential vendors during registration.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "UID of the user applying" },
+        "businessName": { "type": "string", "description": "Name of the business" },
+        "phone": { "type": "string", "description": "Contact phone number" },
+        "category": { "type": "string", "enum": ["Clothes", "Shoes", "Phones", "Services"] },
+        "adTier": { "type": "string", "enum": ["weekly_15", "monthly_30"] },
+        "description": { "type": "string", "description": "Brief description of products" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "businessName", "phone", "category", "adTier", "status", "createdAt"]
+    },
+    "VendorProduct": {
+      "title": "Vendor Product",
+      "description": "A style or retail offering uploaded directly by an authorized DLZM vendor.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "price": { "type": "number" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "sizes": { "type": "array", "items": { "type": "string" } },
+        "tag": { "type": "string" },
+        "brand": { "type": "string" },
+        "image": { "type": "string" },
+        "vendorId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "price", "description", "category", "vendorId", "createdAt"]
+    },
+    "Chat": {
+      "title": "Chat Session",
+      "description": "A conversation between a buyer and a seller.",
+      "type": "object",
+      "properties": {
+        "participants": { "type": "array", "items": { "type": "string" } },
+        "lastMessageAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participants", "lastMessageAt"]
+    },
+    "ChatMessage": {
+      "title": "Chat Message",
+      "description": "A single message within a chat session.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "text", "createdAt"]
+    },
+    "ProductReview": {
+      "title": "Product Review",
+      "description": "A consumer rating and comment for validation and feedback.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "userId", "userName", "rating", "comment", "createdAt"]
+    },
+    "AnalyticsClick": {
+      "title": "Analytics click log",
+      "description": "User micro-interaction event streams.",
+      "type": "object",
+      "properties": {
+        "eventType": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "category": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["eventType", "productId", "productName", "category", "timestamp"]
+    },
+    "SystemConfig": {
+      "title": "System Configuration",
+      "description": "Dynamic configurations for the application including system-wide payee/billing options managed by the CEO.",
+      "type": "object",
+      "properties": {
+        "bankName": { "type": "string", "description": "Receiving bank name" },
+        "bankAccount": { "type": "string", "description": "Receiving bank account number" },
+        "accountName": { "type": "string", "description": "Receiving account holder name" },
+        "mtnMomoCode": { "type": "string", "description": "Standard mobile money merchant payment shortcode" },
+        "airtelNumber": { "type": "string", "description": "Standard Airtel Mobile Money receiver number" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last time settings were changed" }
+      }
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Collection of user profiles."
+    },
+    "registrations/{registrationId}": {
+      "schema": "VendorRegistration",
+      "description": "Collection of vendor applications."
+    },
+    "vendor_products/{productId}": {
+      "schema": "VendorProduct",
+      "description": "Collection of products uploaded by premium vendors."
+    },
+    "orders/{orderId}": {
+      "schema": "Order",
+      "description": "Collection of customer orders."
+    },
+    "chats/{chatId}": {
+      "schema": "Chat",
+      "description": "Collection of chat sessions."
+    },
+    "chats/{chatId}/messages/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "Subcollection of messages in a chat."
+    },
+    "reviews/{reviewId}": {
+      "schema": "ProductReview",
+      "description": "Collection of product reviews."
+    },
+    "analytics_clicks/{clickId}": {
+      "schema": "AnalyticsClick",
+      "description": "Real-time client telemetry and click analytics."
+    },
+    "systemConfig/{configId}": {
+      "schema": "SystemConfig",
+      "description": "Collection of system parameters and admin configurations."
+    }
+  }
+}

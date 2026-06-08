@@ -1,0 +1,12 @@
+{
+  "name": "Dream Light Zambia",
+  "description": "Dream Light: Zambia's premier elite clothing platform by CEO Isaac D. Banda. Discover luxury fashion, premium footwear, and exclusive apparel with nationwide delivery and real-time tracking.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

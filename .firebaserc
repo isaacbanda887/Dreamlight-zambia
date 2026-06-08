@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "default": "dreamlight-zambia"
+  },
+  "targets": {
+    "dreamlight-zambia": {
+      "hosting": {
+        "dreamlight-zambia-abfcc": [
+          "dreamlight-zambia-abfcc"
+        ]
+      }
+    }
+  }
+}
